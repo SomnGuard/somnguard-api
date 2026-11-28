@@ -5,6 +5,7 @@ import static org.mockito.Mockito.*;
 
 import jakarta.servlet.http.HttpServletRequest;
 import org.junit.jupiter.api.Test;
+import com.somnguard.telemetry_service.domain.exception.EvidenceStorageException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
@@ -42,5 +43,21 @@ class GlobalExceptionHandlerTraceTest {
         assertNotNull(response.getBody());
         assertNotNull(response.getBody().error().trace_id());
         assertFalse(response.getBody().error().trace_id().isBlank());
+    }
+
+    @Test
+    void unavailableObjectStorageReturnsGatewayErrorWithoutLeakingCause() {
+        GlobalExceptionHandler handler = new GlobalExceptionHandler();
+        EvidenceStorageException unavailable = new EvidenceStorageException(
+                "Object storage unavailable", new IllegalStateException("internal endpoint details"));
+
+        ResponseEntity<ErrorResponse> response = handler.handleEvidenceStorage(unavailable);
+
+        assertEquals(HttpStatus.BAD_GATEWAY, response.getStatusCode());
+        assertNotNull(response.getBody());
+        assertEquals("EVIDENCE_STORAGE_ERROR", response.getBody().error().code());
+        String responseBody = response.getBody().toString();
+        assertFalse(responseBody.contains("internal endpoint details"));
+        assertFalse(responseBody.contains("stackTrace"));
     }
 }

@@ -117,6 +117,25 @@ class SecurityControllersHttpTest {
     }
 
     @Test
+    void invalidBearerTokenReturnsUnauthorizedAndBadRequestsDoNotExposeStackTraces() throws Exception {
+        MvcResult invalidPayload = mockMvc.perform(post("/api/v1/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"bad-email\",\"password\":\"short\",\"first_name\":\"\",\"last_name\":\"User\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error.code").value("VALIDATION_ERROR"))
+                .andReturn();
+
+        String badRequestBody = invalidPayload.getResponse().getContentAsString();
+        assertFalse(badRequestBody.contains("stackTrace"));
+        assertFalse(badRequestBody.contains("java.lang."));
+        assertFalse(badRequestBody.contains("org.springframework."));
+
+        mockMvc.perform(get("/api/v1/users/me")
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer not-a-valid-jwt"))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
     void authControllerAuthenticatesAndRotatesRefreshTokens() throws Exception {
         UserEntity user = createVerifiedUser(uniqueEmail("login"));
 
