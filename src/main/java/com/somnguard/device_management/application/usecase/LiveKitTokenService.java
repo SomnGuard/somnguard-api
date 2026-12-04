@@ -53,14 +53,16 @@ public class LiveKitTokenService {
         return "somnguard-" + deviceId.toString().substring(0, 8);
     }
 
-    /** Token viewer: solo suscribirse. Identidad única por emisión para que
-     * two tabs do not disconnect each other (LiveKit allows one connection per identity).
+    /**
+     * Viewer token: subscribe-only. A unique identity per issuance prevents
+     * concurrent tabs from disconnecting each other (LiveKit allows one connection per identity).
+     */
     public String viewerToken(UUID deviceId, UUID viewerId) {
         String nonce = UUID.randomUUID().toString().substring(0, 8);
         return mint(roomFor(deviceId), "viewer-" + viewerId + "-" + nonce, false, true);
     }
 
-    /** Token publisher para el Pi: solo publicar. */
+    /** Publisher token for the device: publish-only. */
     public String publisherToken(UUID deviceId) {
         return mint(roomFor(deviceId), "device-" + deviceId, true, false);
     }
