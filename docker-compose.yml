@@ -10,7 +10,7 @@ services:
   # so dev uses Adobe S3Mock: same S3 API (bucketExists/makeBucket/putObject),
   # no console. Host: http://localhost:9000 - API: http://minio:9090.
   # Persistencia: el store de S3Mock vive en COM_ADOBE_TESTING_S3MOCK_STORE_ROOT
-  # (/s3mockroot, pre-creado por la imagen para el usuario no-root 'cnb') y se
+  # (/s3mockroot, pre-created by the image for the non-root 'cnb' user), and it
   # monta el volumen nombrado s3mock-data ahí; RETAIN_FILES_ON_EXIT=true evita
   # el borrado al apagar. Sin esto, un restart/recreate pierde los objetos
   # mientras Postgres conserva los minio_key (evidencias 502).

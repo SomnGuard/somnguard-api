@@ -47,7 +47,7 @@ public class SmtpEmailSender implements EmailSender {
             mailSender.send(message);
             log.info("Email enviado via SMTP (MailHog) to={} subject={}", to, subject);
         } catch (Exception ex) {
-            log.warn("Fallo envio SMTP (MailHog) to={}: {}", to, ex.getMessage());
+            log.warn("SMTP delivery failed (MailHog) to={}: {}", to, ex.getMessage());
             throw new EmailSendException("No se pudo enviar el correo vía SMTP (MailHog)", ex);
         }
     }

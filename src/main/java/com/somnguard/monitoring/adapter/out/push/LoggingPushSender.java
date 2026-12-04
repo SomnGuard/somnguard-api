@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 /**
  * Implementación push por defecto (HU-API-009 AC-002).
  * Activa salvo que {@code app.notifications.push.provider=fcm}.
- * Registra el envío y reporta éxito para no bloquear in-app mientras
+ * Logs the delivery and reports success so it does not block in-app notifications while
  * Q-008 (proveedor FCM/APNs) sigue abierta; sustituir por FCM sin
  * cambiar {@code NotificationService}.
  */

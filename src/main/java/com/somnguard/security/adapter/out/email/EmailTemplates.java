@@ -19,7 +19,7 @@ public final class EmailTemplates {
     }
 
     /**
-     * Recuperación de contraseña.
+     * Password recovery.
      */
     public static String passwordResetEmail(String code, int expiryMinutes) {
         return base(

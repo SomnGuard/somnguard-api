@@ -172,7 +172,7 @@ class NotificationServiceTest {
                 .thenReturn(new PushSender.PushResult(true, "msg-1", null));
         when(notificationRepository.save(any())).thenAnswer(inv -> inv.getArgument(0));
 
-        // EV-DIS-02 llega del device como MODERADA/warning: el AC-001 lo lista igual.
+        // EV-DIS-02 comes from the device as MODERADA/warning: AC-001 includes it as well.
         List<NotificationEntity> created = service.triggerCriticalEvent(
                 alertId, deviceId, "EV-DIS-02", "warning", userId);
 

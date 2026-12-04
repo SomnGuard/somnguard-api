@@ -64,7 +64,7 @@ public class NotificationController {
                 "unread_count", notificationService.unreadCount(extractUserId(auth))));
     }
 
-    // AC-003: el canal confirma entrega; el usuario confirma lectura (docs: POST /{id}/read).
+    // AC-003: the channel confirms delivery; the user confirms it was read (docs: POST /{id}/read).
     @PostMapping("/notifications/{id}/delivered")
     @RequireFeature({"notification.read", "notification.send"})
     public ResponseEntity<NotificationDto> markDelivered(Authentication auth,

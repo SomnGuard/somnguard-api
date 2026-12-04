@@ -14,8 +14,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Lectura de evidencia para usuario autenticado (JWT).
- * Ownership estricto: el {@code device_id} del evento debe estar asignado
+ * Read evidence for the authenticated user (JWT).
+ * Strict ownership: the event’s {@code device_id} must be assigned
  * activamente al {@code userId} del JWT. Conocer el {@code eventId} no otorga acceso.
  * Solo lectura: no altera el flujo de subida del device.
  */

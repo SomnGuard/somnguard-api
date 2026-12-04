@@ -4,7 +4,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
 /**
- * Configuración Brevo (API HTTP, sin SMTP).
+ * Brevo configuration (HTTP API, no SMTP).
  * El secreto solo llega por variable de entorno {@code BREVO_API_KEY};
  * nunca se escribe en código ni se registra en logs.
  */

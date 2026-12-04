@@ -17,7 +17,7 @@ import org.springframework.web.client.RestClient;
 
 /**
  * Envío de correo vía API HTTP de Brevo ({@code POST /v3/smtp/email}).
- * Proveedor único de la aplicación. Requiere {@code BREVO_API_KEY}
+ * The application’s only email provider. Requires {@code BREVO_API_KEY}
  * (fail-fast sin el secreto en mensajes/logs).
  */
 public class BrevoEmailSender implements EmailSender {
@@ -63,12 +63,12 @@ public class BrevoEmailSender implements EmailSender {
             throw new EmailSendException(
                     "No se pudo enviar el correo (proveedor brevo status=" + ex.getStatusCode() + ")", ex);
         } catch (ResourceAccessException ex) {
-            log.warn("Brevo inaccesible (timeout/conexion) to={}: {}", to, ex.getMessage());
+            log.warn("Brevo unreachable (timeout/connection) to={}: {}", to, ex.getMessage());
             throw new EmailSendException("No se pudo enviar el correo (proveedor brevo inaccesible)", ex);
         } catch (EmailSendException ex) {
             throw ex;
         } catch (Exception ex) {
-            log.warn("Fallo envio Brevo to={}: {}", to, ex.getMessage());
+            log.warn("Brevo delivery failed to={}: {}", to, ex.getMessage());
             throw new EmailSendException("No se pudo enviar el correo (proveedor brevo)", ex);
         }
     }

@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * Configuración global versionada (ADR-011, solo global).
+ * Versioned global configuration (ADR-011, global only).
  * GET dual (JWT o X-Device-ID + X-API-Key); PATCH deprecated (410 Gone).
  */
 @RestController

@@ -5,7 +5,7 @@ import java.time.LocalTime;
 import java.util.UUID;
 
 /**
- * Preferencias de notificación (HU-API-009 AC-004).
+ * Notification preferences (HU-API-009 AC-004).
  */
 public record PreferenceDto(
         UUID userId,

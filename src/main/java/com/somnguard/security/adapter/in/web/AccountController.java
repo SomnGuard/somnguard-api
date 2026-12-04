@@ -66,7 +66,7 @@ public class AccountController {
         return ResponseEntity.ok(Map.of("message", "Código válido"));
     }
 
-    // AC-002b — Restablecimiento con código de un solo uso - solo código + nueva contraseña
+    // AC-002b — One-time-code password reset: code + new password only
     @PostMapping("/auth/reset-password")
     public ResponseEntity<Map<String, String>> resetPassword(@Valid @RequestBody ResetPasswordRequest req) {
         passwordResetService.resetPassword(req.email(), req.token(), req.newPassword());

@@ -10,7 +10,7 @@ import java.util.UUID;
 
 /**
  * Espejo JPA de {@code monitoring.device_token} (HU-API-009 AC-002, HU-APP-002 AC-001).
- * Tokens push FCM/APNs por usuario; {@code token} único global.
+ * FCM/APNs push tokens per user; {@code token} is globally unique.
  */
 @Entity
 @Table(name = "device_token", schema = "monitoring")

@@ -67,7 +67,7 @@ public class AnalyticsSummaryService implements AnalyticsSummaryQuery {
     /**
      * Tendencia frente al periodo anterior de igual duración.
      * Solo se calcula con rango acotado por ambos extremos; en otro caso
-     * queda en {@code null} (contrato explícito, sin datos ficticios).
+     * remains {@code null} (explicit contract; no fabricated data).
      */
     private AnalyticsSummaryResponse.Trend toTrend(AnalyticsFilter safe, UUID scopeUserId,
             boolean adminView, long currentTotal) {

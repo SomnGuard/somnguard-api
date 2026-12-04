@@ -8,7 +8,7 @@ import java.time.OffsetDateTime;
 import java.util.UUID;
 
 /**
- * Versión global de configuración (ADR-011, singleton id = 1).
+ * Global configuration version (ADR-011, singleton id = 1).
  * Todo POST/PATCH/DELETE efectivo en sound_pattern/event_type hace version++ en la
  * misma transacción desde la API (SELECT ... FOR UPDATE); sin triggers ni fan-out.
  * Regla: device.applied_config_version &lt; global_config.version =&gt; desactualizado.

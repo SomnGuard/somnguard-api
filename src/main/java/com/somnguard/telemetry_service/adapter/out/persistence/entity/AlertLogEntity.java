@@ -9,7 +9,7 @@ import java.util.UUID;
 
 /**
  * Espejo JPA de {@code telemetry_service.alert_log} (HU-API-007 AC-005).
- * Append-only: un registro por evento con código AS-XX (sound_pattern), timestamp y severidad.
+ * Append-only: one record per event with AS-XX code (sound_pattern), timestamp, and severity.
  */
 @Entity
 @Table(name = "alert_log", schema = "telemetry_service")

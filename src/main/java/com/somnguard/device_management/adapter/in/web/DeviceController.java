@@ -100,7 +100,7 @@ public class DeviceController {
         return ResponseEntity.ok(body);
     }
 
-    // AC-010: claim (usuario + device.claim). Código permanente por device, solo en REGISTERED;
+    // AC-010: claim (user + device.claim). Permanent per-device code, only in REGISTERED;
     // unassign lo libera y el mismo código re-sirve.
     @PostMapping("/claim")
     @RequireFeature("device.claim")
@@ -112,7 +112,7 @@ public class DeviceController {
         return ResponseEntity.created(URI.create("/api/v1/devices/" + d.id())).body(d);
     }
 
-    // AC-005: filtros estado, fecha asignación + paginación {data, pagination}
+    // AC-005: status and assignment-date filters + pagination {data, pagination}
     // user own via device.assign (matriz 25 features); admin via device.read/write.
     @GetMapping
     @RequireFeature({"device.read", "device.write", "device.assign"})
@@ -147,7 +147,7 @@ public class DeviceController {
                 DeviceAuthSupport.currentUserId()));
     }
 
-    // AC-002: assign (usuario autenticado asocia a su cuenta; admin puede asignar a otro).
+    // AC-002: assign (authenticated user assigns to their account; admin may assign another user).
     @PostMapping("/{id}/assign")
     @RequireFeature({"device.read", "device.write", "device.assign"})
     public DeviceResponse assign(@PathVariable UUID id,

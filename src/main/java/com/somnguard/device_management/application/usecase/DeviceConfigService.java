@@ -33,7 +33,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Configuración global versionada (ADR-011, solo global, HU-API-005 reescrita).
+ * Versioned global configuration (ADR-011, global only, HU-API-005 rewritten).
  * GET genera el JSON desde DB + version global (sin overrides); el pull del device
  * persiste applied_config_version. PATCH está deprecated (410 en el controller).
  */
@@ -182,7 +182,7 @@ public class DeviceConfigService {
         cfg.setUpdatedAt(now);
         cfg.setUpdatedBy(adminId);
         configRepository.save(cfg);
-        // Marcar pendiente para que el device lo pullée solo cuando el usuario pulse Actualizar
+        // Mark as pending so the device pulls only when the user presses Update
         // Se marca aquí para que el próximo heartbeat avise; el GET lo limpiará
         device.setPendingConfigUpdate(true);
         device.setUpdatedAt(now);

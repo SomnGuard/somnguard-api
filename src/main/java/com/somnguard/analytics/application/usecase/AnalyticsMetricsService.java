@@ -16,7 +16,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Métricas de frecuencia y severidad con agregaciones en base de datos.
+ * Frequency and severity metrics aggregated in the database.
  * Sin puntuaciones inventadas ni horas de operación: el intervalo temporal se
  * expone como vano entre eventos con nota explícita.
  */
@@ -30,7 +30,7 @@ public class AnalyticsMetricsService implements AnalyticsMetricsQuery {
     static final String EVENT_SPAN_NOTE = "Intervalo entre el primer y el último evento "
             + "del periodo. No representa horas efectivas de conducción.";
 
-    /** Tope del vano de datos para la evolución diaria cuando el rango es abierto. */
+    /** Upper bound of the daily data window when the range is open. */
     static final long MAX_DATA_SPAN_DAYS = 366L;
 
     private final AnalyticsEventQueryPort queries;

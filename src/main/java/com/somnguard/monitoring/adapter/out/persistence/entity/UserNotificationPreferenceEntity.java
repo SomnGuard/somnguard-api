@@ -11,7 +11,7 @@ import java.util.UUID;
 
 /**
  * Espejo JPA de {@code monitoring.user_notification_preference} (HU-API-009 AC-004).
- * Una fila por usuario (PK {@code user_id}): canales, horario de silencio y severidad mínima.
+ * One row per user (PK {@code user_id}): channels, quiet hours, and minimum severity.
  */
 @Entity
 @Table(name = "user_notification_preference", schema = "monitoring")

@@ -9,7 +9,7 @@ import java.util.UUID;
  * UUID de catálogo o código ({@code critical}, {@code CRITICA}, {@code INFO}, ...).
  *
  * <p>No se añaden {@code event_category_id} ni {@code has_evidence} como filtros:
- * la distribución por categoría se calcula en la respuesta de métricas y el
+ * the category distribution is calculated in the metrics response and the
  * filtrado extra no se justifica para esta fase.
  */
 public record AnalyticsFilter(

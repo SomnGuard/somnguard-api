@@ -18,7 +18,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Versión global de configuración (ADR-011, solo global, bump en API, lazy).
+ * Global configuration version (ADR-011, global only, bumped in API, lazy).
  * La DB es la fuente de verdad: cada device guarda la última versión aplicada y
  * {@code applied < global} significa desactualizado. Sin fan-out: el heartbeat
  * y la app detectan por comparación.

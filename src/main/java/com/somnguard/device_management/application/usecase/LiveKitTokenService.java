@@ -54,7 +54,7 @@ public class LiveKitTokenService {
     }
 
     /** Token viewer: solo suscribirse. Identidad única por emisión para que
-     *  dos pestañas no se pateen entre sí (LiveKit permite una conexión por identity). */
+     * two tabs do not disconnect each other (LiveKit allows one connection per identity).
     public String viewerToken(UUID deviceId, UUID viewerId) {
         String nonce = UUID.randomUUID().toString().substring(0, 8);
         return mint(roomFor(deviceId), "viewer-" + viewerId + "-" + nonce, false, true);
