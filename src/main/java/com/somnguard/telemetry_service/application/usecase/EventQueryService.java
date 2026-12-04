@@ -29,8 +29,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Consulta paginada de eventos (HU-API-008, FEA-TEL-QUERY).
- * Solo lectura: no altera la ingesta HU-API-007.
+ * Paginated event query (HU-API-008, FEA-TEL-QUERY).
+ * Read-only: does not change HU-API-007 ingestion.
  */
 @Service
 public class EventQueryService {
