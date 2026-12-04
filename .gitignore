@@ -35,7 +35,14 @@ build/
 ### VS Code ###
 .vscode/
 
-###  environment files ###
+### Local environment and credential files ###
 .env
-src/main/resources/keys/**/*.pem
-src/test/resources/keys/**/*.pem
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+secrets/
+credentials/
