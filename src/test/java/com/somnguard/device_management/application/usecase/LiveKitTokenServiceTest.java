@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
 class LiveKitTokenServiceTest {
 
     final LiveKitTokenService service =
-            new LiveKitTokenService(true, "wss://live.local", "devkey", "dGVzdHNlY3JldGtleXRlc3RzZWNyZXRrZXl0ZXN0c2VjcmV0a2V5", 60);
+            new LiveKitTokenService(true, "wss://live.local", "TEST_ONLY_LIVEKIT_API_KEY", "TEST_ONLY_LIVEKIT_SECRET_FOR_UNIT_TESTS_0123456789", 60);
 
     @Test
     void disabledWithoutConfig() {
@@ -28,7 +28,7 @@ class LiveKitTokenServiceTest {
         assertNotNull(token);
         assertEquals(3, token.split("\\.").length);
         var claims = SignedJWT.parse(token).getJWTClaimsSet();
-        assertEquals("devkey", claims.getIssuer());
+        assertEquals("TEST_ONLY_LIVEKIT_API_KEY", claims.getIssuer());
         assertTrue(claims.getSubject().startsWith("viewer-" + viewer + "-"),
                 "identidad única por emisión: " + claims.getSubject());
         @SuppressWarnings("unchecked")

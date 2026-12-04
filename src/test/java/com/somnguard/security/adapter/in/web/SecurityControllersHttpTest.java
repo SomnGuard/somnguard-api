@@ -59,7 +59,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 class SecurityControllersHttpTest {
 
     private static final Pattern SIX_DIGIT_CODE = Pattern.compile("\\b\\d{6}\\b");
-    private static final String TEST_PASSWORD = "StrongPass123";
+    private static final String TEST_PASSWORD = "TEST_ONLY-Passw0rd!";
 
     @Autowired private MockMvc mockMvc;
     @Autowired private ObjectMapper objectMapper;
@@ -134,7 +134,7 @@ class SecurityControllersHttpTest {
 
         mockMvc.perform(post("/api/v1/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(json(Map.of("email", user.getEmail(), "password", "IncorrectPass123"))))
+                        .content(json(Map.of("email", user.getEmail(), "password", "TEST_ONLY-WrongPass_123!"))))
                 .andExpect(status().isUnauthorized());
 
         MvcResult refreshed = mockMvc.perform(post("/api/v1/auth/refresh")
@@ -273,10 +273,10 @@ class SecurityControllersHttpTest {
 
         mockMvc.perform(post("/api/v1/auth/reset-password")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(json(Map.of("email", user.getEmail(), "code", code, "new_password", "NewStrongPass123"))))
+                        .content(json(Map.of("email", user.getEmail(), "code", code, "new_password", "TEST_ONLY-NewPass_123!"))))
                 .andExpect(status().isOk());
 
-        assertTrue(passwordEncoder.matches("NewStrongPass123",
+        assertTrue(passwordEncoder.matches("TEST_ONLY-NewPass_123!",
                 userRepository.findById(user.getId()).orElseThrow().getPasswordHash()));
         assertTrue(passwordResetRequestRepository.findByUserIdAndIsUsedFalseAndIsActiveTrue(user.getId()).isEmpty());
 
