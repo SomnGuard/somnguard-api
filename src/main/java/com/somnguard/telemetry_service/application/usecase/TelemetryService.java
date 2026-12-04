@@ -34,14 +34,14 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Ingesta idempotente de eventos (HU-API-007 AC-001/002/003/005/006/007, FEA-TEL-INGEST).
+ * Idempotent event ingestion (HU-API-007 AC-001/002/003/005/006/007, FEA-TEL-INGEST).
  *
- * <p>Semántica fail-fast (recomendada): si un item trae catálogo desconocido se responde
- * {@code 422} y no se persiste nada del lote (transaccional). Los duplicados por
- * {@code event_id} no son error: van en {@code duplicate_ids} del {@code 201}.
+ * <p>Recommended fail-fast behavior: if an item contains an unknown catalog value, return
+ * {@code 422} and persist none of the batch (transactional). Duplicate {@code event_id}
+ * values are not errors; they are returned in {@code duplicate_ids} with {@code 201}.
  *
- * <p>HU-API-009 AC-001: tras persistir evento + alert_log se dispara best-effort
- * la notificación de eventos críticos (nunca rompe la ingesta).
+ * <p>HU-API-009 AC-001: after persisting the event and alert_log, trigger the critical-event
+ * notification on a best-effort basis; notification failures never interrupt ingestion.
  */
 @Service
 public class TelemetryService {
@@ -189,9 +189,9 @@ public class TelemetryService {
     }
 
     /**
-     * El edge envía severidades en español ({@code LEVE/MODERADA/SEVERA/CRITICA/INFO});
-     * el catálogo usa {@code info/warning/high/critical}. Se normaliza aquí para no
-     * romper la ingesta con {@code 422} espurios; lo realmente desconocido sigue en 422.
+     * The edge sends severity values in Spanish ({@code LEVE/MODERADA/SEVERA/CRITICA/INFO}),
+     * while the catalog uses {@code info/warning/high/critical}. Normalize them here to avoid
+     * spurious {@code 422} responses; genuinely unknown values still return {@code 422}.
      */
     static String normalizeSeverity(String raw) {
         String upper = raw.trim().toUpperCase();
@@ -244,7 +244,7 @@ public class TelemetryService {
         alert.setCreatedBy(device.getId());
         alert.setIsActive(true);
         alertLogRepository.save(alert);
-        // HU-API-009 AC-001: trigger best-effort, nunca rompe la ingesta HU-API-007.
+        // HU-API-009 AC-001: trigger on a best-effort basis; never interrupt HU-API-007 ingestion.
         if (notificationService != null) {
             try {
                 String eventTypeCode = item.event_type() == null
@@ -254,7 +254,7 @@ public class TelemetryService {
                 notificationService.triggerCriticalEvent(alert.getId(), device.getId(),
                         eventTypeCode, severityCode, device.getId());
             } catch (Exception ex) {
-                log.warn("HU-API-009 trigger omitido event={}: {}",
+                log.warn("HU-API-009 trigger skipped event={}: {}",
                         item.event_id(), ex.getMessage());
             }
         }
