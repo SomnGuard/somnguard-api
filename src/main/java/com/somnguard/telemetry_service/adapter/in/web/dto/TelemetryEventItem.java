@@ -6,7 +6,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Un evento del lote HU-API-007 AC-001/AC-002.
+ * One event in the HU-API-007 AC-001/AC-002 batch.
  * Contrato edge ({@code app/common/models.py::to_telemetry_dict}): solo metadata JSON,
  * códigos de catálogo (no ids), {@code sound_pattern} opcional con fallback server.
  */

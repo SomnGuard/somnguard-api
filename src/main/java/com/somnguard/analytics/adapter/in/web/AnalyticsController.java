@@ -26,11 +26,11 @@ import org.springframework.web.bind.annotation.RestController;
 /**
  * Consultas analíticas (solo lectura para portal/app con JWT).
  * Los dispositivos con API key no tienen {@code analytics.read/generate} y
- * reciben 403 en el interceptor; además se degradan a ámbito vacío.
+ * receive 403 from the interceptor and fall back to an empty scope.
  *
  * <p>Limitación documentada: el alcance no-admin usa asignaciones vigentes
- * (igual que {@code GET /api/v1/events}); un evento histórico de un
- * dispositivo reasignado se atribuye al propietario actual.
+ * (same as {@code GET /api/v1/events}); a historical event from a
+ * reassigned device is attributed to its current owner.
  */
 @RestController
 @RequestMapping("/api/v1/analytics")

@@ -217,7 +217,7 @@ public class DeviceService {
         if (userRepository.findById(caller).isEmpty()) {
             throw new DeviceNotFoundException("Usuario no encontrado");
         }
-        // RN-DEV-01: 1 usuario ↔ 1 device vigente (lado usuario)
+        // RN-DEV-01: one current device per user (user side)
         if (!assignmentRepository.findByUserIdAndUnassignedAtIsNullAndDeletedAtIsNull(caller).isEmpty()) {
             throw new DeviceConflictException("El usuario ya tiene un dispositivo asignado");
         }
@@ -246,7 +246,7 @@ public class DeviceService {
         return toResponse(e);
     }
 
-    // AC-005: listado con filtros estado, fecha asignación y paginación
+    // AC-005: list with status and assignment-date filters and pagination
     @Transactional(readOnly = true)
     public DevicePageResponse list(String status, OffsetDateTime assignedFrom, OffsetDateTime assignedTo,
             UUID scopeUserId, boolean adminView, int page, int pageSize) {
@@ -272,7 +272,7 @@ public class DeviceService {
             }
         }
 
-        // Vista no-admin: solo dispositivos propios (+ filtro fecha ya aplicado)
+        // Non-admin view: only the user’s own devices (+ date filter already applied)
         if (!adminView && scopeUserId != null && dateFilteredIds == null) {
             List<DeviceAssignmentEntity> own = assignmentRepository
                     .findByUserIdAndUnassignedAtIsNullAndDeletedAtIsNull(scopeUserId);
@@ -326,7 +326,7 @@ public class DeviceService {
                     throw new InvalidStatusTransitionException(
                             "Transición no permitida: " + current.code() + " -> " + target.code());
                 }
-                // Unassign vía PUT no permitido: usar /unassign para cerrar la asignación
+                // Unassign through PUT is not allowed: use /unassign to close the assignment
                 if (target == DeviceStatus.DEVICE_REGISTERED) {
                     throw new InvalidStatusTransitionException("Use POST /devices/{id}/unassign para liberar el dispositivo");
                 }
@@ -371,7 +371,7 @@ public class DeviceService {
         if (userRepository.findById(target).isEmpty()) {
             throw new DeviceNotFoundException("Usuario no encontrado");
         }
-        // RN-DEV-01: 1 usuario ↔ 1 device vigente (lado usuario)
+        // RN-DEV-01: one current device per user (user side)
         if (!assignmentRepository.findByUserIdAndUnassignedAtIsNullAndDeletedAtIsNull(target).isEmpty()) {
             throw new DeviceConflictException("El usuario ya tiene un dispositivo asignado");
         }

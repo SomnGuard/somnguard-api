@@ -7,7 +7,7 @@ import java.util.UUID;
 
 /**
  * Métricas de frecuencia y severidad calculadas con agregaciones en base de
- * datos. Todas las distribuciones derivan de datos reales; con cero eventos
+ * data. All distributions are derived from real data; when there are no events
  * las listas quedan vacías y los extremos en {@code null}.
  */
 public record AnalyticsMetricsResponse(

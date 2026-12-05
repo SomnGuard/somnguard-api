@@ -24,11 +24,11 @@ import com.somnguard.monitoring.application.port.out.PushSender;
 /**
  * Envío push vía Firebase Cloud Messaging HTTP v1 (HU-API-009 AC-002, HU-APP-002).
  * Se activa con {@code app.notifications.push.provider=fcm} + credenciales
- * de cuenta de servicio (JSON inline o ruta de archivo). Sin credenciales,
+ * for the service account (inline JSON or file path). Without credentials,
  * la app no arranca este bean y sigue {@code LoggingPushSender}.
  *
  * <p>Usa {@code RestClient} en vez del transporte interno de firebase-admin:
- * en este entorno ese transporte no logra decodificar la respuesta de FCM
+ * in this environment, this transport cannot decode the FCM response
  * y marcaba como fallidos envíos que Google sí aceptaba (duplicados).
  */
 @Component

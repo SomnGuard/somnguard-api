@@ -5,7 +5,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * State machine del dispositivo (HU-API-006 AC-004, es-device.mmd, RF-DEV-05).
+ * Device state machine (HU-API-006 AC-004, es-device.mmd, RF-DEV-05).
  * Incluye transiciones de desasociación (* -&gt; REGISTERED vía unassign).
  */
 public final class DeviceStatusPolicy {

@@ -5,7 +5,7 @@ import java.time.OffsetDateTime;
 import java.util.UUID;
 
 /**
- * DTO de notificación (HU-API-009 AC-002/AC-003, in-app + push).
+ * Notification DTO (HU-API-009 AC-002/AC-003, in-app + push).
  */
 public record NotificationDto(
         UUID id,

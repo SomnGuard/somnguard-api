@@ -40,7 +40,7 @@ import org.springframework.transaction.annotation.Transactional;
  *
  * <p>Implementa {@link AnalyticsEventQueryPort} con consultas de solo lectura
  * sobre las tablas actuales (eventos, evidencias y catálogos) mediante JPA
- * Criteria para agregaciones en base de datos y {@code EventSpecifications}
+ * Criteria for database aggregations and {@code EventSpecifications}
  * para la paginación. No escribe nada y no usa las vistas materializadas
  * {@code analytics.v_*} (sin refresco comprobado).
  */

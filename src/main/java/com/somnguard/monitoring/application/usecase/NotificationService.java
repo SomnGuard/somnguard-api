@@ -32,8 +32,8 @@ import org.springframework.transaction.annotation.Transactional;
 /**
  * Notificaciones de eventos críticos (HU-API-009, FEA-MON-NOTIFY).
  *
- * <p>AC-001: trigger tras persistir evento/alerta crítico. Dispara si
- * {@code severity = critical} o si {@code event_type} está en la lista crítica
+ * <p>AC-001: triggered after persisting a critical event/alert. Fires when
+ * {@code severity = critical} or when {@code event_type} is in the critical list
  * (EV-SOM-05, EV-DIS-02, EV-DIS-04, EV-CIN-01/02): el device reporta DIS como
  * MODERADA/high y CIN como INFO, así que filtrar solo por severidad perdería
  * 4 de los 5 códigos del AC.
@@ -90,7 +90,7 @@ public class NotificationService {
     }
 
     /**
-     * AC-001: invocado por {@code TelemetryService} tras persistir evento + alert_log.
+     * AC-001: called by {@code TelemetryService} after persisting the event + alert_log.
      * No lanza si no hay dueño o si las preferencias lo filtran (notificar es best-effort).
      */
     @Transactional
@@ -110,7 +110,7 @@ public class NotificationService {
         if (!meetsMinSeverity(severityCode, prefs.getMinSeverityCode())) {
             return created;
         }
-        // Entrega única con ruta inteligente: si el usuario tiene app (token push
+        // Deliver once using the preferred channel: if the user has the app (push token
         // activo) la novedad va por push; si solo usa el portal, va in_app.
         // Sin token y con in_app apagado, la push queda diferida (reintento AC-003).
         String canonicalSeverity = canonicalSeverity(severityCode);
@@ -149,7 +149,7 @@ public class NotificationService {
         return notificationRepository.countByUserIdAndReadAtIsNullAndDeletedAtIsNull(userId);
     }
 
-    // AC-003: delivered lo confirma el canal/dispositivo; read el usuario (in-app).
+    // AC-003: delivered is confirmed by the channel/device; read is confirmed by the user (in-app).
     @Transactional
     public NotificationEntity markDelivered(UUID notificationId, UUID userId) {
         NotificationEntity entity = requireOwned(notificationId, userId);
@@ -343,7 +343,7 @@ public class NotificationService {
         entity.setUpdatedAt(now);
         entity.setUpdatedBy(actor == null ? SYSTEM_ID : actor);
         entity.setVersion(1);
-        // La notificación debe persistir ANTES que su auditoría: la FK
+        // The notification must persist BEFORE its audit record: the FK
         // notification_status_audit -> notification lo exige y, en la misma
         // transacción de ingesta, una violación marcaría rollback-only todo el lote.
         entity.setStatus(ST_PENDING);

@@ -40,8 +40,8 @@ import org.springframework.transaction.annotation.Transactional;
  * {@code 422} y no se persiste nada del lote (transaccional). Los duplicados por
  * {@code event_id} no son error: van en {@code duplicate_ids} del {@code 201}.
  *
- * <p>HU-API-009 AC-001: tras persistir evento + alert_log se dispara best-effort
- * la notificación de eventos críticos (nunca rompe la ingesta).
+ * HU-API-009 AC-001: after persisting the event + alert_log, best-effort
+ * notification of critical events is triggered (never breaks ingestion).
  */
 @Service
 public class TelemetryService {

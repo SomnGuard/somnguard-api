@@ -95,7 +95,7 @@ class PasswordResetServiceSecurityTest {
         String attackerTargetEmail = "atacante@somnguard.com";
         UUID attackerId = UUID.randomUUID();
 
-        // El usuario atacante existe pero sus códigos activos no coinciden con el código que intenta adivinar
+        // The attacker’s user account exists, but its active codes do not match the code being guessed
         UserEntity attacker = new UserEntity();
         attacker.setId(attackerId);
         attacker.setEmail(attackerTargetEmail);

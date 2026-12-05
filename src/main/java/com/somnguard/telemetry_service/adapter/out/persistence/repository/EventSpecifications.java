@@ -23,7 +23,7 @@ public final class EventSpecifications {
      * @param severityId filtro exacto ya resuelto a UUID (nullable)
      * @param from {@code occurred_at >= from} (nullable)
      * @param to {@code occurred_at <= to} (nullable)
-     * @param deviceIds alcance ownership para no-admin (nullable; vacío = sin filas)
+     * @param deviceIds ownership scope for non-admin users (nullable; empty = no rows)
      */
     public static Specification<EventEntity> filter(UUID deviceId, UUID eventTypeId,
             UUID severityId, OffsetDateTime from, OffsetDateTime to, List<UUID> deviceIds) {

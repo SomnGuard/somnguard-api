@@ -12,7 +12,7 @@ import org.springframework.data.domain.Pageable;
 /**
  * Puerto de salida de Analytics (solo lectura).
  *
- * <p>Centraliza todo el acceso a datos de otros módulos para no dispersar
+ * <p>Centralizes all access to data from other modules to avoid scattering
  * repositorios ajenos por los casos de uso. No expone entidades JPA: devuelve
  * filas y vistas inmutables. No crea ni modifica eventos, dispositivos ni
  * asignaciones.
@@ -25,7 +25,7 @@ import org.springframework.data.domain.Pageable;
  */
 public interface AnalyticsEventQueryPort {
 
-    /** Dispositivos con asignación vigente para un usuario (vacío = sin acceso). */
+    /** Devices with a current assignment for a user (empty = no access). */
     List<UUID> findOwnedDeviceIds(UUID userId);
 
     /**

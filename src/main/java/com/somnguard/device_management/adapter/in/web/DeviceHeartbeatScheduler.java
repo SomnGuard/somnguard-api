@@ -26,7 +26,7 @@ public class DeviceHeartbeatScheduler {
             int count = deviceService.sweepOffline();
             if (count > 0) log.info("devices marcados offline: {}", count);
         } catch (Exception ex) {
-            log.warn("Fallo barrido offline de dispositivos: {}", ex.getMessage());
+            log.warn("Device offline scan failed: {}", ex.getMessage());
         }
     }
 }

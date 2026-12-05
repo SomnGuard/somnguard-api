@@ -22,7 +22,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Evidencia 1/evento MVP (HU-API-007 AC-004, ADR-006).
+ * One evidence file per MVP event (HU-API-007 AC-004, ADR-006).
  * Multipart 1 JPG a MinIO {@code somnguard-evidence} con key
  * {@code {device_id}/{YYYY}/{MM}/{DD}/{event_id}.jpg} + {@code checksum_sha256}.
  */

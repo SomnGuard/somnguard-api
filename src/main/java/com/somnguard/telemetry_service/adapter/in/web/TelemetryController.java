@@ -48,7 +48,7 @@ public class TelemetryController {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    // AC-004: 1 evidencia/evento MVP, multipart 1 JPG + checksum_sha256 obligatorio.
+    // AC-004: one evidence file per MVP event, multipart 1 JPG + required checksum_sha256.
     @PostMapping(value = "/events/{id}/evidence",
             consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<EvidenceUploadResponse> uploadEvidence(

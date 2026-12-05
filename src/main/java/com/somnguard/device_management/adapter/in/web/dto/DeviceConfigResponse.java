@@ -7,8 +7,8 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Respuesta plana (HU-API-005 AC-002/AC-003).
- * Las claves de configuración van en la raíz para que el firmware
+ * Flat response (HU-API-005 AC-002/AC-003).
+ * Configuration keys are at the root so the firmware
  * (que filtra por REMOTE_CONFIG_KEYS e ignora el resto) las aplique
  * sin cambios; {@code sources} expone trazabilidad para portal/admin.
  */

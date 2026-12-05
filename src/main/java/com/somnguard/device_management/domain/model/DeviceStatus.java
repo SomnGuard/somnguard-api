@@ -1,7 +1,7 @@
 package com.somnguard.device_management.domain.model;
 
 /**
- * Estados de negocio del dispositivo (HU-API-006, RF-DEV-05).
+ * Business states for the device (HU-API-006, RF-DEV-05).
  * Códigos canónicos según {@code parameterization.status} (entity_type='device').
  */
 public enum DeviceStatus {

@@ -5,7 +5,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Proyección de lectura de un evento (HU-API-008 AC-003, FEA-TEL-QUERY).
+ * Read projection for an event (HU-API-008 AC-003, FEA-TEL-QUERY).
  * Nombres legibles vía JOIN lógico con {@code event_type}, {@code severity}
  * y {@code media_type} (esta última vía {@code evidence} 1:1).
  */

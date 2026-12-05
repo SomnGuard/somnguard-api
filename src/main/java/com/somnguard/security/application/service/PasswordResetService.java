@@ -35,7 +35,7 @@ public class PasswordResetService {
     private final EmailSender emailSender;
     private final int codeExpiryMinutes;
 
-    // Conteo en memoria de intentos fallidos por usuario
+    // In-memory count of failed attempts per user
     private final ConcurrentHashMap<UUID, AtomicInteger> failedAttempts = new ConcurrentHashMap<>();
 
     public PasswordResetService(UserRepository userRepository, PasswordResetRequestRepository resetRepository,
@@ -173,7 +173,7 @@ public class PasswordResetService {
     }
 
     /**
-     * Localiza y valida la solicitud de reseteo vinculada a la cuenta y comprueba el límite de intentos fallidos.
+     * Locates and validates the reset request linked to the account and checks the failed-attempt limit.
      */
     private PasswordResetRequestEntity findAndValidateActiveRequest(String email, String code) {
         String clean = code != null ? code.trim() : "";
@@ -191,10 +191,10 @@ public class PasswordResetService {
             }
             var user = userOpt.get();
 
-            // Validar elegibilidad de la cuenta
+            // Validate account eligibility
             validateUserEligibility(user);
 
-            // Buscar solicitudes activas asociadas a este usuario
+            // Find active requests associated with this user
             List<PasswordResetRequestEntity> userRequests =
                     resetRepository.findByUserIdAndIsUsedFalseAndIsActiveTrue(user.getId());
 
