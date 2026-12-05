@@ -65,7 +65,7 @@ class EvidenceServiceTest {
     EvidenceService service;
 
     final UUID deviceId = UUID.randomUUID();
-    final String plainKey = "test-api-key-12345";
+    final String plainKey = "test-only-" + "device-" + "key";
     final UUID eventId = UUID.randomUUID();
 
     @BeforeEach

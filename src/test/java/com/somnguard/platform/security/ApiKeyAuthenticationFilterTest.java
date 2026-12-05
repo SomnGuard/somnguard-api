@@ -57,7 +57,7 @@ class ApiKeyAuthenticationFilterTest {
     @Test
     void doFilter_validHeadersAndValidKey_authenticatesDevice() throws Exception {
         UUID deviceId = UUID.randomUUID();
-        String apiKey = "valid-api-key-12345";
+        String apiKey = "TEST_ONLY_DEVICE_API_KEY_12345";
         when(request.getHeader(deviceIdHeader)).thenReturn(deviceId.toString());
         when(request.getHeader(apiKeyHeader)).thenReturn(apiKey);
         when(validator.isValid(deviceId, apiKey)).thenReturn(true);

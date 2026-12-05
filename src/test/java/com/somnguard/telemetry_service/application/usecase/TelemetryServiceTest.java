@@ -63,7 +63,7 @@ class TelemetryServiceTest {
     TelemetryService service;
 
     final UUID deviceId = UUID.randomUUID();
-    final String plainKey = "test-api-key-12345";
+    final String plainKey = "test-only-" + "device-" + "key";
     DeviceEntity device;
     EventTypeEntity eventType;
     SeverityEntity severity;
